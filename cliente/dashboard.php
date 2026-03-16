@@ -8,13 +8,13 @@ if (!isset($_SESSION['usuario_id']) || $_SESSION['usuario_nivel'] !== 'cliente')
     exit();
 }
 
-// Tratamento do nome: Erick lauriano CRUZ -> Erick Lauriano Cruz
+
 $nome_bruto = $_SESSION['usuario_nome'] ?? "Cliente";
 $nome_formatado = mb_convert_case($nome_bruto, MB_CASE_TITLE, "UTF-8");
 
 $usuario_id = $_SESSION['usuario_id'];
 
-// Contador de projetos para o badge
+
 $res_count = mysqli_query($conn, "SELECT COUNT(*) as total FROM simulacoes WHERE usuario_id = $usuario_id");
 $total_projetos = mysqli_fetch_assoc($res_count)['total'] ?? 0;
 ?>
